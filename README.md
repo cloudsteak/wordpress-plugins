@@ -217,7 +217,7 @@ Képzés shortcode (kapcsolódó lab-ok listája):
 
 | Verzió | Változások |
 |--------|------------|
-| 1.4.1 | Státusz webhook: beállított token nélkül minden kérést elutasít; időzítésbiztos token-összehasonlítás |
+| 1.4.1 | Státusz webhook: beállított token nélkül minden kérést elutasít; időzítésbiztos token-összehasonlítás; lab indításnál nincs automatikus újrapróbálás (dupla indítás elkerülése) |
 | 1.3.1 | Auth0 eltávolítva; API key hitelesítés; cache kezelés; markdown linkek új fülön; biztonságos betöltés és beállítások; dupla telepítés figyelmeztetés |
 | 1.3.0 | Auth0 beállítások és kód eltávolítva; backend hitelesítés kizárólag API key-jel |
 | 1.2.1 | Lab oldalak page cache kizárása; automatikus cache purge lab mentéskor; markdown linkek új fülön nyílnak; biztonságos cache modul betöltés |

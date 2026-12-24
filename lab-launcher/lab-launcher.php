@@ -361,7 +361,8 @@ function lab_launcher_start_lab_rest($request)
         'email' => $lab_launcher_user_email
     );
 
-    $result = lab_launcher_call_backend($payload, 'start-lab');
+    // Nincs újrapróbálás: hiba esetén is elindulhatott már a lab a backenden.
+    $result = lab_launcher_call_backend($payload, 'start-lab', 1);
 
     if (is_wp_error($result)) {
         return new WP_REST_Response([

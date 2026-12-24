@@ -1,7 +1,8 @@
 <?php
 // includes/api-caller.php
 
-function lab_launcher_call_backend($payload, $endpoint) {
+// $max_attempts: nem ismételhető műveletnél (pl. lab indítás) 1 legyen.
+function lab_launcher_call_backend($payload, $endpoint, $max_attempts = 2) {
     $settings = get_option('lab_launcher_settings');
     $backend_url = $settings['backend_url'] ?? '';
     $backend_api_key = $settings['backend_api_key'] ?? '';
@@ -23,7 +24,6 @@ function lab_launcher_call_backend($payload, $endpoint) {
     );
 
     $attempts = 0;
-    $max_attempts = 2;
     $retry_codes = array(502, 503, 504);
 
     while ($attempts < $max_attempts) {
