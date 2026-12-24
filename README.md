@@ -97,7 +97,7 @@ A beállítások a WordPress admin felületen az „Beállítások" > „Content
 
 ### 3. Lab Launcher (CloudMentor)
 
-**Verzió:** 1.4.0  
+**Verzió:** 1.4.1  
 **Leírás:** CloudMentor Lab indító plugin Azure és AWS felhő platformokhoz
 
 #### Funkciók
@@ -217,6 +217,7 @@ Képzés shortcode (kapcsolódó lab-ok listája):
 
 | Verzió | Változások |
 |--------|------------|
+| 1.4.1 | Státusz webhook: beállított token nélkül minden kérést elutasít; időzítésbiztos token-összehasonlítás |
 | 1.3.1 | Auth0 eltávolítva; API key hitelesítés; cache kezelés; markdown linkek új fülön; biztonságos betöltés és beállítások; dupla telepítés figyelmeztetés |
 | 1.3.0 | Auth0 beállítások és kód eltávolítva; backend hitelesítés kizárólag API key-jel |
 | 1.2.1 | Lab oldalak page cache kizárása; automatikus cache purge lab mentéskor; markdown linkek új fülön nyílnak; biztonságos cache modul betöltés |

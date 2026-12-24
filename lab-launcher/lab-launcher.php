@@ -3,7 +3,7 @@
  * Plugin Name: Evolvia Lab Launcher (CloudMentor)
  * Plugin URI: https://github.com/the1bit/student-lab-backend/tree/main/wordpress/lab-launcher
  * Description: WordPress plugin a Evolvia Lab indításhoz (Azure, AWS).
- * Version: 1.4.0
+ * Version: 1.4.1
  * Author: CloudMentor
  * Author URI: https://cloudmentor.hu
  * License: MIT
@@ -282,13 +282,18 @@ function lab_launcher_status_webhook($request)
     $email = sanitize_email($params['email'] ?? '');
     $lab_id = sanitize_text_field($params['lab_id'] ?? '');
     $status = sanitize_text_field($params['status'] ?? '');
-    $provided_key = $_GET['secret_key'] ?? '';
+    $provided_key = wp_unslash($_GET['secret_key'] ?? '');
 
     $valid_statuses = ['pending', 'success', 'error'];
     $settings = get_option('lab_launcher_settings', []);
-    $expected_key = $settings['status_webhook_token'] ?? '';
+    $expected_key = (string) ($settings['status_webhook_token'] ?? '');
 
-    if (!$email || !$lab_id || !in_array($status, $valid_statuses) || $provided_key !== $expected_key) {
+    // Beállított token nélkül a webhook minden kérést elutasít.
+    $key_is_valid = $expected_key !== ''
+        && is_string($provided_key)
+        && hash_equals($expected_key, $provided_key);
+
+    if (!$key_is_valid || !$email || !$lab_id || !in_array($status, $valid_statuses, true)) {
         return new WP_REST_Response(['message' => 'Érvénytelen kérés'], 403);
     }
 
